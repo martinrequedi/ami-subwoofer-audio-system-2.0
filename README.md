@@ -1,6 +1,6 @@
 # Ami Subwoofer Audio System 2.0
 
-A DIY car audio system for my Citroën Ami, version 2. The [first attempt](https://github.com/martinrequedi/ami-subwoofer-box) was a single-sub box fitted to a 3D scan. This one is the full plan: two 8" subs in a 3D-printed sealed box, coaxials in the glovebox, a Musway M5 EVO amp with DSP and Bluetooth from the phone. The goal was to sound at least as good as a JBL PartyBox 310 inside the car without draining the Ami's small 12 V battery.
+A DIY car audio system for my Citroën Ami, version 2. The first attempt was a single-sub box fitted to a 3D scan. This one is the full plan: two 8" subs in a 3D-printed sealed box, coaxials in the glovebox, a Musway M5 EVO amp with DSP and Bluetooth from the phone. The goal was to sound at least as good as a JBL PartyBox 310 inside the car without draining the Ami's small 12 V battery.
 
 Status: planning. The amp is bought; the box isn't designed yet and the rest isn't ordered.
 
