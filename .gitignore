@@ -1,0 +1,17 @@
+# private: chats with other people, third-party photos, full AI conversation, scraped web pages
+03_Fotos_y_archivos_que_me_mandaste/01_*
+03_Fotos_y_archivos_que_me_mandaste/02_*
+03_Fotos_y_archivos_que_me_mandaste/03_*
+03_Fotos_y_archivos_que_me_mandaste/04_*
+03_Fotos_y_archivos_que_me_mandaste/05_*
+03_Fotos_y_archivos_que_me_mandaste/06_*
+03_Fotos_y_archivos_que_me_mandaste/11_*
+07_Investigacion_web/
+08_Conversacion/
+# duplicate of contenido_del_zip/
+04_Escaneo_3D_hueco_sub/*.zip
+__pycache__/
+*.pyc
+*.npy
+.DS_Store
+Thumbs.db

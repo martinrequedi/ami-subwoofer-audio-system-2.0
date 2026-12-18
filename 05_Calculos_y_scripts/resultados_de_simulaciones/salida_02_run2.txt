@@ -1,0 +1,66 @@
+Comando:
+([50,80,100,150,200.0])
+r=sim(d,12.1,np.sqrt(180*4),f,1)
+print("con Le :",np.round(r['spl'],1))
+d0=Drv('x',3.8,11.2,0.084,42.0,7.84,214,0.0,7.5,15,200)
+r0=sim(d0,12.1,np.sqrt(180*4),f,1)
+print("sin Le :",np.round(r0['spl'],1))
+r1=sim(d0,12.1,2.83,f,1)
+print("2.83V sin Le:",np.round(r1['spl'],1))
+EOF
+
+Salida:
+f (Hz):                                             35     40     50     60     80    100
+
+A 1x GTi84, 12,1 L, 4 ohm (180 W)              Qtc=0.86 fc=58 Hz | excursion max 10.2 mm (lineal 7.5, tope 15) | corriente max 6.8 A rms
+   a tope  :                                      97.0   99.2  102.5  104.7  106.5  107.0
+   limpio  :                                      94.4   96.7  100.6  103.8  106.5  107.0
+   cabina~ :                                       113    113    113    112    109    107
+
+B 1x MWS844, 12,1 L, 2 ohm (300 W)             Qtc=0.81 fc=55 Hz | excursion max 13.4 mm (lineal 10.0, tope 15) | corriente max 13.2 A rms
+   a tope  :                                      99.2  101.3  104.4  106.3  108.1  108.6
+   limpio  :                                      96.9   99.2  103.1  106.3  108.1  108.6
+   cabina~ :                                       116    115    115    113    110    109
+
+C 1x Alpine S2-W8D4, 12,0 L, 2 ohm (300 W)     Qtc=0.84 fc=61 Hz | excursion max 12.6 mm (lineal 13.0, tope 20) | corriente max 13.1 A rms
+   a tope  :                                      97.9  100.1  103.5  106.0  108.6  109.4
+   limpio  :                                      97.9  100.1  103.5  106.0  108.6  109.4
+   cabina~ :                                       114    114    114    113    111    109
+
+D 2x GTi84, 5,6 L c/u, 2 ohm (300 W)           Qtc=1.07 fc=72 Hz | excursion max 6.8 mm (lineal 7.5, tope 15) | corriente max 12.3 A rms
+   a tope  :                                      99.0  101.5  105.7  108.8  112.4  113.3
+   limpio  :                                      99.0  101.5  105.7  108.8  112.4  113.3
+   cabina~ :                                       115    116    116    116    114    113
+
+D' 2x GTi84, 6,4 L c/u (aire 3 cm)             Qtc=1.02 fc=69 Hz | excursion max 7.2 mm (lineal 7.5, tope 15) | corriente max 12.3 A rms
+   a tope  :                                      99.7  102.2  106.2  109.2  112.4  113.1
+   limpio  :                                      99.7  102.2  106.2  109.2  112.4  113.1
+   cabina~ :                                       116    116    116    116    114    113
+
+D'' 2x GTi84, 5,6 L + relleno (~6,5 L)         Qtc=1.02 fc=69 Hz | excursion max 7.2 mm (lineal 7.5, tope 15) | corriente max 12.3 A rms
+   a tope  :                                      99.8  102.3  106.3  109.2  112.3  113.1
+   limpio  :                                      99.8  102.3  106.3  109.2  112.3  113.1
+   cabina~ :                                       116    116    116    116    114    113
+
+F 1x JBL Stage 82*, 12,1 L, 4 ohm (180 W)      Qtc=0.54 fc=63 Hz | excursion max 12.0 mm (lineal 6.0, tope 12) | corriente max 6.2 A rms
+   a tope  :                                      97.3   99.0  101.8  103.8  106.5  108.2
+   limpio  :                                      92.2   94.5   98.4  101.6  106.5  108.2
+   cabina~ :                                       114    113    112    111    109    108
+
+Frente a A (dB):  graves 35-60 Hz a tope / limpio | pegada 80-100 Hz
+  A 1x GTi84, 12,1 L, 4 ohm (180 W)               +0.0 /  +0.0 |  +0.0
+  B 1x MWS844, 12,1 L, 2 ohm (300 W)              +1.9 /  +2.5 |  +1.6
+  C 1x Alpine S2-W8D4, 12,0 L, 2 ohm (300 W)      +1.0 /  +3.0 |  +2.3
+  D 2x GTi84, 5,6 L c/u, 2 ohm (300 W)            +2.9 /  +4.9 |  +6.1
+  D' 2x GTi84, 6,4 L c/u (aire 3 cm)              +3.5 /  +5.5 |  +6.0
+  D'' 2x GTi84, 5,6 L + relleno (~6,5 L)          +3.5 /  +5.5 |  +6.0
+  F 1x JBL Stage 82*, 12,1 L, 4 ohm (180 W)       -0.4 /  -2.2 |  +0.6
+
+Consumo estimado en la bateria (13,8 V, rendimiento 85 %, 1 A en reposo, delanteros 2x50 W):
+  1 sub a 4 ohm (180 W) -> musica alta (1/8):  4.0 A | musica muy comprimida (1/4):  7.0 A | bajo sostenido (1/2): 12.9 A | pico (seno a tope): 24.9 A
+  2 subs a 2 ohm (300 W) -> musica alta (1/8):  5.3 A | musica muy comprimida (1/4):  9.5 A | bajo sostenido (1/2): 18.1 A | pico (seno a tope): 35.1 A
+GTi84 derivados: Qes 0.672 Qts 0.619 Vas 11.05 L sens(1W) 83.0 dB  eta 0.0012
+con Le : [102.5 106.5 107.  106.8 106.3]
+sin Le : [102.7 105.9 106.1 106.  105.9]
+2.83V sin Le: [83.2 86.4 86.6 86.5 86.4]
+Shell cwd was reset to /home/claude

@@ -1,0 +1,21 @@
+Comando:
+qrt(1+a):.2f} | x max {rr['x'].max()*1000:.1f} mm ({rr['x'].max()/d.Xlin*100:.0f}% lineal) | vs 5,6 L: "+" ".join(f"{x:+.1f}" for x in (r['spl']-base)[:4]))
+# consumo: potencia media real en el sub con ruido rosa filtrado 30-120 Hz al nivel de recorte (factor de cresta 4 = 12 dB)
+EOF
+python3 run5.py
+
+Salida:
+Litros/sub  :     30     35     40     50     60     80    100
+MWS822s    5.6 L    96.6   99.4  101.8  105.7  108.7  112.3  113.3 | Qtc 0.99 | x max 6.8 mm (68% lineal) | vs 5,6 L: +0.0 +0.0 +0.0 +0.0
+MWS822s    6.4 L    97.3  100.0  102.4  106.2  109.0  112.2  113.1 | Qtc 0.95 | x max 7.2 mm (72% lineal) | vs 5,6 L: +0.7 +0.7 +0.6 +0.5
+MWS822s    7.4 L    98.0  100.7  103.0  106.6  109.3  112.1  112.9 | Qtc 0.91 | x max 7.7 mm (77% lineal) | vs 5,6 L: +1.4 +1.3 +1.2 +0.9
+MWS822s    8.0 L    98.4  101.0  103.3  106.8  109.4  112.0  112.8 | Qtc 0.88 | x max 8.1 mm (81% lineal) | vs 5,6 L: +1.7 +1.6 +1.5 +1.1
+MWS822s   10.0 L    99.2  101.8  103.9  107.3  109.5  111.9  112.5 | Qtc 0.83 | x max 9.0 mm (90% lineal) | vs 5,6 L: +2.6 +2.4 +2.2 +1.6
+MWS822s   12.0 L    99.8  102.3  104.4  107.5  109.6  111.7  112.3 | Qtc 0.79 | x max 9.8 mm (98% lineal) | vs 5,6 L: +3.2 +2.9 +2.6 +1.8
+GTi84      5.6 L    96.2   99.0  101.5  105.7  108.8  112.4  113.3 | Qtc 1.07 | x max 6.8 mm (90% lineal) | vs 5,6 L: +0.0 +0.0 +0.0 +0.0
+GTi84      6.4 L    96.9   99.7  102.2  106.2  109.2  112.4  113.1 | Qtc 1.02 | x max 7.2 mm (96% lineal) | vs 5,6 L: +0.7 +0.7 +0.7 +0.6
+GTi84      7.4 L    97.6  100.4  102.8  106.7  109.5  112.2  112.8 | Qtc 0.98 | x max 7.6 mm (102% lineal) | vs 5,6 L: +1.5 +1.4 +1.3 +1.1
+GTi84      8.0 L    98.0  100.8  103.2  106.9  109.6  112.2  112.7 | Qtc 0.95 | x max 7.9 mm (105% lineal) | vs 5,6 L: +1.8 +1.7 +1.6 +1.3
+GTi84     10.0 L    98.9  101.6  103.9  107.5  109.8  111.9  112.4 | Qtc 0.90 | x max 8.6 mm (115% lineal) | vs 5,6 L: +2.8 +2.6 +2.4 +1.8
+GTi84     12.0 L    99.6  102.2  104.4  107.8  109.9  111.8  112.2 | Qtc 0.86 | x max 9.3 mm (124% lineal) | vs 5,6 L: +3.4 +3.2 +2.9 +2.1
+Shell cwd was reset to /home/claude

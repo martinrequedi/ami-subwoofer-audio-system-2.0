@@ -1,0 +1,20 @@
+Comando:
+print(f"paso alto {fc} Hz: x pico max {exc(fc)[0]:.2f} mm (a {exc(fc)[1]:.0f} Hz) en hueco abierto | caja 2 L: {exc(fc,2e-3)[0]:.2f} mm | Xmax 2.3 mm")
+for Vb in (1,2,3,4):
+    a=Vas/(Vb*1e-3); print(f"caja cerrada {Vb} L: fc {Fs*np.sqrt(1+a):.0f} Hz, Qtc {Qts*np.sqrt(1+a):.2f}")
+EOF
+python3 run8.py
+
+Salida:
+Sd 58.8 cm2  Qts 0.80  eta 0.20%  sens 85.1 dB/1W  = 89.2 dB/2.83V
+directa: 90.4 dB/2.83V
+1 altavoz a tope (45 W): 103.9 dB a 1 m | 1 par (+3..+6): 106.9-109.9 | 2 pares (+9..+12): 112.9-115.9
+paso alto 120 Hz: x pico max 3.11 mm (a 134 Hz) en hueco abierto | caja 2 L: 3.54 mm | Xmax 2.3 mm
+paso alto 150 Hz: x pico max 2.13 mm (a 158 Hz) en hueco abierto | caja 2 L: 2.63 mm | Xmax 2.3 mm
+paso alto 180 Hz: x pico max 1.53 mm (a 185 Hz) en hueco abierto | caja 2 L: 1.92 mm | Xmax 2.3 mm
+paso alto 200 Hz: x pico max 1.25 mm (a 203 Hz) en hueco abierto | caja 2 L: 1.56 mm | Xmax 2.3 mm
+caja cerrada 1 L: fc 173 Hz, Qtc 1.39
+caja cerrada 2 L: fc 141 Hz, Qtc 1.14
+caja cerrada 3 L: fc 129 Hz, Qtc 1.04
+caja cerrada 4 L: fc 122 Hz, Qtc 0.98
+Shell cwd was reset to /home/claude

@@ -1,0 +1,107 @@
+Comando:
+cd /tmp/claude-0/-home-claude/f1d961d7-96cc-5585-8578-f9d1d2c97411/scratchpad/sim && cat boxsim.py && echo ---------- && cat drivers.py && echo ---------- && cat run2.py
+
+Salida:
+"""Simulador de caja sellada / reflex por parametros concentrados (Thiele-Small).
+Fuente de tension (ampli), n altavoces identicos en paralelo, cada uno con su parte de caja.
+Salidas: SPL en campo libre semiespacio a 1 m, excursion pico del cono, velocidad en el puerto."""
+import numpy as np
+RHO=1.2; C=343.0; RC2=RHO*C*C
+class Drv:
+    def __init__(s,name,Re,Bl,Mms,Fs,Qms,Sd_cm2,Le_mH,Xlin,Xlim,Prms,price=None,depth=None):
+        s.name=name; s.Re=Re; s.Bl=Bl; s.Mms=Mms; s.Fs=Fs; s.Qms=Qms; s.Sd=Sd_cm2*1e-4; s.Le=Le_mH*1e-3
+        s.Xlin=Xlin*1e-3; s.Xlim=Xlim*1e-3; s.Prms=Prms; s.price=price; s.depth=depth
+        w=2*np.pi*Fs; s.Kms=Mms*w*w; s.Rms=w*Mms/Qms
+        s.Qes=w*Mms*Re/(Bl*Bl); s.Qts=1/(1/s.Qes+1/Qms); s.Vas=RC2*s.Sd**2/s.Kms
+        s.eta=(4*np.pi**2/C**3)*Fs**3*s.Vas/s.Qes; s.sens=112.2+10*np.log10(s.eta)
+def sim(d,Vb_L,Vrms,f,n=1,port=None,Ql=10.0):
+    """Vb_L: litros netos POR altavoz. port=(area_cm2, largo_cm) por altavoz o None. Devuelve dict."""
+    w=2*np.pi*f; s=1j*w; Vb=Vb_L*1e-3; Kb=RC2*d.Sd**2/Vb
+    V=Vrms*np.sqrt(2)  # pico
+    Ze=d.Re+s*d.Le
+    if port is None:
+        # (Mms s^2 + (Rms+Bl^2/Ze) s + Kms + Kb) x = Bl V/Ze
+        den=d.Mms*s*s+(d.Rms+d.Bl**2/Ze)*s+d.Kms+Kb
+        x=d.Bl*V/Ze/den; xp=np.zeros_like(x); Sp=0.0
+        Unet=s*d.Sd*x
+    else:
+        Sp=port[0]*1e-4; Lp=port[1]*1e-2; r=np.sqrt(Sp/np.pi)
+        Leff=Lp+1.46*r                      # correccion de extremos (uno embridado, uno libre)
+        Mp=RHO*Sp*Leff; wb=np.sqrt(RC2*Sp*Sp/Vb/Mp); Rp=wb*Mp/Ql
+        # presion en caja: pb = -(RC2/Vb)(Sd x + Sp xp)
+        # cono:  Mms x'' + Rms x' + Kms x = Bl i + pb Sd ; i=(V - Bl x')/Ze
+        # puerto: Mp xp'' + Rp xp' = pb Sp
+        a11=d.Mms*s*s+(d.Rms+d.Bl**2/Ze)*s+d.Kms+RC2*d.Sd**2/Vb; a12=RC2*d.Sd*Sp/Vb
+        a21=RC2*d.Sd*Sp/Vb; a22=Mp*s*s+Rp*s+RC2*Sp*Sp/Vb
+        b1=d.Bl*V/Ze
+        det=a11*a22-a12*a21
+        x=b1*a22/det; xp=-b1*a21/det
+        Unet=s*(d.Sd*x+Sp*xp)
+    p=RHO*np.abs(s*Unet)*n/(2*np.pi*1.0)/np.sqrt(2)   # Pa rms a 1 m, semiespacio, n fuentes coherentes
+    spl=20*np.log10(np.maximum(p,1e-12)/20e-6)
+    i=(V-d.Bl*s*x)/Ze
+    return dict(spl=spl,x=np.abs(x),vp=(np.abs(s*xp) if port else np.zeros_like(f)),i=np.abs(i)*n/np.sqrt(2),
+                fb=(np.sqrt(RC2*Sp*Sp/Vb/(RHO*Sp*(port[1]*1e-2+1.46*np.sqrt(Sp/np.pi))))/2/np.pi if port else None))
+def limited(d,Vb_L,Vmax,f,n=1,port=None,xmax=None,vport_max=None):
+    """SPL maximo reduciendo la tension en cada frecuencia para no pasar xmax (m) ni vport_max (m/s pico)."""
+    r=sim(d,Vb_L,Vmax,f,n,port)
+    k=np.ones_like(f)
+    if xmax is not None: k=np.minimum(k,xmax/np.maximum(r['x'],1e-9))
+    if vport_max is not None and port is not None: k=np.minimum(k,vport_max/np.maximum(r['vp'],1e-9))
+    return r['spl']+20*np.log10(k), k
+def cabin_gain(f,fc=90.0,maxdb=18.0):
+    g=40*np.log10(fc/f); return np.clip(g,0,maxdb)
+----------
+from boxsim import Drv
+# Datos de fabricante / loudspeakerdatabase. DVC: valores ya convertidos a la conexion usada.
+D={}
+D['GTi84']   =Drv('Crunch GTi84 (4 ohm)',            Re=3.8, Bl=11.2,Mms=0.084, Fs=42.0,Qms=7.84,Sd_cm2=214,  Le_mH=1.28,Xlin=7.5,Xlim=15,Prms=200,price=71.78,depth=77)
+D['MWS844p'] =Drv('Musway MWS844 (4+4 en paralelo=2)',Re=1.8, Bl=8.2, Mms=0.0975,Fs=40.7,Qms=5.47,Sd_cm2=214,  Le_mH=0.82,Xlin=10, Xlim=15,Prms=250,price=102.99,depth=78)
+D['MWS822s'] =Drv('Musway MWS822 (2+2 en serie=4)',   Re=3.6, Bl=11.6,Mms=0.0945,Fs=39.7,Qms=6.41,Sd_cm2=214,  Le_mH=2.3, Xlin=10, Xlim=15,Prms=250,price=116.10,depth=78)
+D['S2W8D4p'] =Drv('Alpine S2-W8D4 (4+4 en paralelo=2)',Re=1.8,Bl=7.6, Mms=0.0789,Fs=47.9,Qms=5.90,Sd_cm2=194,  Le_mH=1.11,Xlin=13, Xlim=20,Prms=300,price=119.0,depth=94)
+D['S2W8D2s'] =Drv('Alpine S2-W8D2 (2+2 en serie=4)',  Re=3.6, Bl=11.8,Mms=0.0868,Fs=46.5,Qms=5.60,Sd_cm2=194,  Le_mH=2.62,Xlin=13, Xlim=20,Prms=300,price=119.0,depth=94)
+D['JBL810']  =Drv('JBL Stage 810/82 (4 ohm)',         Re=3.7, Bl=12.0,Mms=0.056, Fs=41.6,Qms=5.46,Sd_cm2=207.65,Le_mH=1.48,Xlin=6, Xlim=12,Prms=200,price=74.0,depth=94.6)
+D['MRW84']   =Drv('Hifonics MRW84 (4 ohm)',           Re=2.8, Bl=10.0,Mms=0.0732,Fs=42.6,Qms=4.53,Sd_cm2=222,  Le_mH=1.34,Xlin=6.5,Xlim=13,Prms=300,price=62.10,depth=105)
+D['APS8Dp']  =Drv('Audison APS 8 D (4+4 en paralelo=2)',Re=2.1,Bl=8.8,Mms=0.085, Fs=30.0,Qms=5.10,Sd_cm2=245,  Le_mH=1.0, Xlin=8.8,Xlim=14,Prms=250,price=179.0,depth=79)
+D['CARBON08']=Drv('Audio System Carbon 08 (2+2 serie=4)',Re=4.2,Bl=9.7,Mms=0.0608,Fs=43.1,Qms=3.14,Sd_cm2=211, Le_mH=1.43,Xlin=6, Xlim=12,Prms=200,price=74.0,depth=89)
+----------
+import numpy as np
+from boxsim import sim, limited, cabin_gain, RHO
+from drivers import D
+f=np.array([35,40,50,60,80,100.0]); ff=np.arange(25,151,1.0)
+V4=np.sqrt(180*4); V2=np.sqrt(300*2)
+cfgs=[
+ ("A 1x GTi84, 12,1 L, 4 ohm (180 W)",        'GTi84',  12.1, V4, 1),
+ ("B 1x MWS844, 12,1 L, 2 ohm (300 W)",       'MWS844p',12.1, V2, 1),
+ ("C 1x Alpine S2-W8D4, 12,0 L, 2 ohm (300 W)",'S2W8D4p',12.0, V2, 1),
+ ("D 2x GTi84, 5,6 L c/u, 2 ohm (300 W)",     'GTi84',   5.6, V2, 2),
+ ("D' 2x GTi84, 6,4 L c/u (aire 3 cm)",       'GTi84',   6.4, V2, 2),
+ ("D'' 2x GTi84, 5,6 L + relleno (~6,5 L)",   'GTi84',   6.5, V2, 2),
+ ("F 1x JBL Stage 82*, 12,1 L, 4 ohm (180 W)",'JBL810', 12.1, V4, 1),
+]
+print("f (Hz):                                        "+"".join(f"{v:7.0f}" for v in f))
+out={}
+for name,k,vb,V,n in cfgs:
+    d=D[k]; r=sim(d,vb,V,f,n); rr=sim(d,vb,V,ff,n)
+    hard,_=limited(d,vb,V,f,n,xmax=d.Xlim); clean,_=limited(d,vb,V,f,n,xmax=d.Xlin)
+    a=d.Vas*1000/vb
+    print(f"\n{name:46s} Qtc={d.Qts*np.sqrt(1+a):.2f} fc={d.Fs*np.sqrt(1+a):.0f} Hz | excursion max {rr['x'].max()*1000:.1f} mm (lineal {d.Xlin*1000:.1f}, tope {d.Xlim*1000:.0f}) | corriente max {rr['i'].max():.1f} A rms")
+    print("   a tope  :                                   "+"".join(f"{v:7.1f}" for v in hard))
+    print("   limpio  :                                   "+"".join(f"{v:7.1f}" for v in clean))
+    print("   cabina~ :                                   "+"".join(f"{v:7.0f}" for v in hard+cabin_gain(f)))
+    out[name.split()[0]]=(hard,clean)
+h0,c0=out['A']
+print("\nFrente a A (dB):  graves 35-60 Hz a tope / limpio | pegada 80-100 Hz")
+lo=f<=60; hi=f>=80
+for name,k,vb,V,n in cfgs:
+    h,c=out[name.split()[0]]
+    print(f"  {name:46s} {np.mean((h-h0)[lo]):+5.1f} / {np.mean((c-c0)[lo]):+5.1f} | {np.mean((h-h0)[hi]):+5.1f}")
+# consumo estimado
+print("\nConsumo estimado en la bateria (13,8 V, rendimiento 85 %, 1 A en reposo, delanteros 2x50 W):")
+for label,Psub in [("1 sub a 4 ohm (180 W)",180),("2 subs a 2 ohm (300 W)",300)]:
+    row=[]
+    for nm,kf in [("musica alta (1/8)",1/8),("musica muy comprimida (1/4)",1/4),("bajo sostenido (1/2)",1/2),("pico (seno a tope)",1.0)]:
+        I=1+(Psub+100)*kf/0.85/13.8
+        row.append(f"{nm}: {I:4.1f} A")
+    print("  "+label+" -> "+" | ".join(row))
+Shell cwd was reset to /home/claude

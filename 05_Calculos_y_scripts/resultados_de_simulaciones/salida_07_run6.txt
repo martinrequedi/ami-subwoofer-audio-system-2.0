@@ -1,0 +1,19 @@
+Comando:
+eal a tension maxima (lo que de verdad consume el canal de sub con seno)
+V2=np.sqrt(600.0)
+for name,k,vb,n in [("2x MWS822 5,6 L",'MWS822s',5.6,2),("2x GTi84 5,6 L",'GTi84',5.6,2)]:
+    spl,P,x=simc(D[k],vb,V2,f,n); print(name,"P real a tope (W):"+"".join(f"{v:8.0f}" for v in P))
+EOF
+python3 run6.py
+
+Salida:
+Potencia electrica real necesaria para dar 100 dB a 1 m (W):
+f            :      35      40      50      60      80     100
+1x MWS822 12,1 L     141.2    59.6    12.2     8.4    19.9    30.4
+2x MWS822 5,6 L      236.3   113.0    26.5     5.9     4.0     9.3
+2x MWS822 6,4 L      188.4    88.1    19.5     4.4     5.0    10.6
+1x GTi84 12,1 L      172.9    74.7    13.7     5.4    14.3    24.3
+2x GTi84 5,6 L       283.3   138.7    34.6     7.9     2.3     6.7
+2x MWS822 5,6 L P real a tope (W):     206     170      98      44      67     202
+2x GTi84 5,6 L P real a tope (W):     226     196     127      61      40     145
+Shell cwd was reset to /home/claude

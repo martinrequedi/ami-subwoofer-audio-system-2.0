@@ -1,0 +1,40 @@
+Comando:
+cd /tmp/claude-0/-home-claude/f1d961d7-96cc-5585-8578-f9d1d2c97411/scratchpad/sim && python3 run3.py 2>&1 | head -60
+
+Salida:
+A  1x GTi84 12,1L 4ohm 180W                                Qtc=0.86 fc=58 xmax=10.2mm (lin 7.5)
+    tope  :   97.0   99.2  102.5  104.7  106.5  107.0
+    limpio:   94.4   96.7  100.6  103.8  106.5  107.0
+G  1x Audison APS 8 D 12,1L 2ohm 300W                      Qtc=0.73 fc=55 xmax=13.9mm (lin 8.8)
+    tope  :  100.4  102.4  105.3  107.2  109.2  109.9
+    limpio:   97.0   99.3  103.1  106.3  109.2  109.9
+H  1x Musway MWS822 serie 4ohm 180W                        Qtc=0.79 fc=55 xmax=10.6mm (lin 10.0)
+    tope  :   97.1   99.2  102.3  104.4  106.5  107.0
+    limpio:   96.9   99.2  102.3  104.4  106.5  107.0
+I  2x Musway MWS822 (serie c/u, paralelo=2ohm) 5,6L c/u    Qtc=0.99 fc=68 xmax=6.8mm (lin 10.0)
+    tope  :   99.4  101.8  105.7  108.7  112.3  113.3
+    limpio:   99.4  101.8  105.7  108.7  112.3  113.3
+J  2x Alpine S2-W8D2 (serie c/u, paralelo=2ohm) 5,5L c/u   Qtc=0.89 fc=71 xmax=6.6mm (lin 13.0)
+    tope  :   98.5  100.7  104.5  107.4  111.2  112.9
+    limpio:   98.5  100.7  104.5  107.4  111.2  112.9
+K  1x Hifonics MRW84 12,0L 4ohm 180W                       Qtc=0.71 fc=62 xmax=11.7mm (lin 6.5)
+    tope  :   98.2  100.2  103.3  105.6  108.2  109.4
+    limpio:   93.5   95.8   99.7  102.8  107.8  109.4
+D  2x GTi84 5,6L c/u 2ohm 300W                             Qtc=1.07 fc=72 xmax=6.8mm (lin 7.5)
+    tope  :   99.0  101.5  105.7  108.8  112.4  113.3
+    limpio:   99.0  101.5  105.7  108.8  112.4  113.3
+  A  1x GTi84 12,1L 4ohm 180W                                 +0.0 /  +0.0 |  +0.0
+  G  1x Audison APS 8 D 12,1L 2ohm 300W                       +2.9 /  +2.6 |  +2.8
+  H  1x Musway MWS822 serie 4ohm 180W                         -0.1 /  +1.8 |  +0.0
+  I  2x Musway MWS822 (serie c/u, paralelo=2ohm) 5,6L c/u     +3.0 /  +5.0 |  +6.1
+  J  2x Alpine S2-W8D2 (serie c/u, paralelo=2ohm) 5,5L c/u    +1.9 /  +3.9 |  +5.3
+  K  1x Hifonics MRW84 12,0L 4ohm 180W                        +1.0 /  -0.9 |  +2.0
+  D  2x GTi84 5,6L c/u 2ohm 300W                              +2.9 /  +4.9 |  +6.1
+GTi84 1 Vd lineal cm3: 161
+GTi84 2 Vd lineal cm3: 321
+S2W8D4p 1 Vd lineal cm3: 252
+MWS844p 1 Vd lineal cm3: 214
+APS8Dp 1 Vd lineal cm3: 216
+A cabina prudente: [104. 105. 107. 107. 107. 107.]  optimista: [113. 113. 113. 112. 109. 107.]
+D cabina prudente: [106. 108. 110. 111. 112. 113.]  optimista: [115. 116. 116. 116. 114. 113.]
+Shell cwd was reset to /home/claude

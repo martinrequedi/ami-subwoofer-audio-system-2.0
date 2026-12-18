@@ -1,0 +1,31 @@
+Comando:
+cd /tmp/claude-0/-home-claude/f1d961d7-96cc-5585-8578-f9d1d2c97411/scratchpad/sim && sed -i 's/np\.trapz/np.trapezoid/g' run7.py && python3 run7.py
+
+Salida:
+== 808 / trap (35-60 Hz) == musica al borde del recorte (cresta 11 dB)
+1x GTi84 12,1 L (4 ohm)          SPL   94.3 dB | P real    8.4 W =  0.7 A | x pico ~ 9.4 mm | para igualar a la ref:    8.4 W | dB por W:  85.0
+1x MWS822 12,1 L (4 ohm)         SPL   94.1 dB | P real    7.7 W =  0.7 A | x pico ~ 9.3 mm | para igualar a la ref:    8.0 W | dB por W:  85.2
+1x MWS844 12,1 L (2 ohm)         SPL   96.1 dB | P real   14.1 W =  1.2 A | x pico ~11.7 mm | para igualar a la ref:    9.3 W | dB por W:  84.6
+1x Alpine S2-W8D4 12 L (2 ohm)   SPL   95.6 dB | P real   16.5 W =  1.4 A | x pico ~11.6 mm | para igualar a la ref:   12.3 W | dB por W:  83.4
+2x GTi84 5,6 L (2 ohm)           SPL   98.3 dB | P real   24.6 W =  2.1 A | x pico ~ 6.5 mm | para igualar a la ref:    9.9 W | dB por W:  84.3
+2x MWS822 5,6 L (2 ohm)          SPL   98.2 dB | P real   21.4 W =  1.8 A | x pico ~ 6.6 mm | para igualar a la ref:    8.7 W | dB por W:  84.9
+2x MWS822 6,4 L (2 ohm)          SPL   98.5 dB | P real   19.4 W =  1.7 A | x pico ~ 7.0 mm | para igualar a la ref:    7.3 W | dB por W:  85.6
+
+== bombo house (50-90 Hz) == musica al borde del recorte (cresta 11 dB)
+1x GTi84 12,1 L (4 ohm)          SPL   97.4 dB | P real    8.5 W =  0.7 A | x pico ~ 7.4 mm | para igualar a la ref:    8.5 W | dB por W:  88.2
+1x MWS822 12,1 L (4 ohm)         SPL   97.3 dB | P real   10.5 W =  0.9 A | x pico ~ 7.3 mm | para igualar a la ref:   10.8 W | dB por W:  87.1
+1x MWS844 12,1 L (2 ohm)         SPL   99.1 dB | P real   17.5 W =  1.5 A | x pico ~ 9.1 mm | para igualar a la ref:   11.9 W | dB por W:  86.7
+1x Alpine S2-W8D4 12 L (2 ohm)   SPL   99.3 dB | P real   16.0 W =  1.4 A | x pico ~ 9.6 mm | para igualar a la ref:   10.4 W | dB por W:  87.3
+2x GTi84 5,6 L (2 ohm)           SPL  102.8 dB | P real   14.3 W =  1.2 A | x pico ~ 6.1 mm | para igualar a la ref:    4.2 W | dB por W:  91.2
+2x MWS822 5,6 L (2 ohm)          SPL  102.7 dB | P real   15.1 W =  1.3 A | x pico ~ 6.0 mm | para igualar a la ref:    4.5 W | dB por W:  90.9
+2x MWS822 6,4 L (2 ohm)          SPL  102.7 dB | P real   15.1 W =  1.3 A | x pico ~ 6.2 mm | para igualar a la ref:    4.5 W | dB por W:  90.9
+
+== graves completos (30-100 Hz) == musica al borde del recorte (cresta 11 dB)
+1x GTi84 12,1 L (4 ohm)          SPL   96.1 dB | P real   10.5 W =  0.9 A | x pico ~ 8.4 mm | para igualar a la ref:   10.5 W | dB por W:  85.9
+1x MWS822 12,1 L (4 ohm)         SPL   96.0 dB | P real   11.3 W =  1.0 A | x pico ~ 8.3 mm | para igualar a la ref:   11.6 W | dB por W:  85.5
+1x MWS844 12,1 L (2 ohm)         SPL   97.8 dB | P real   19.3 W =  1.6 A | x pico ~10.5 mm | para igualar a la ref:   13.0 W | dB por W:  85.0
+1x Alpine S2-W8D4 12 L (2 ohm)   SPL   97.9 dB | P real   19.8 W =  1.7 A | x pico ~10.5 mm | para igualar a la ref:   13.1 W | dB por W:  84.9
+2x GTi84 5,6 L (2 ohm)           SPL  101.3 dB | P real   22.1 W =  1.9 A | x pico ~ 6.1 mm | para igualar a la ref:    6.7 W | dB por W:  87.9
+2x MWS822 5,6 L (2 ohm)          SPL  101.2 dB | P real   21.7 W =  1.8 A | x pico ~ 6.2 mm | para igualar a la ref:    6.7 W | dB por W:  87.9
+2x MWS822 6,4 L (2 ohm)          SPL  101.3 dB | P real   20.9 W =  1.8 A | x pico ~ 6.5 mm | para igualar a la ref:    6.4 W | dB por W:  88.1
+Shell cwd was reset to /home/claude
